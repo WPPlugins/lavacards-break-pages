@@ -1,0 +1,116 @@
+/* lava.cards Break Pages — Stadium: the lava.cards Stadium board (turf, scoreboard, jerseys). */
+@font-face { font-family: "LBP Bebas"; src: url("../fonts/bebas-neue.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "LBP Oswald"; src: url("../fonts/oswald.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
+
+.lavabp--stadium {
+	--st-amber: #ffb81c;
+	--st-red: #e63946;
+	--st-blue: #1d6fe0;
+	--st-chalk: rgba(255, 255, 255, .35);
+	--st-board: linear-gradient(180deg, #121513, #070807);
+	position: relative;
+	color: #fff;
+	background:
+		radial-gradient(ellipse 260px 120px at 8% -10%, rgba(255, 250, 220, .4), transparent 70%),
+		radial-gradient(ellipse 260px 120px at 92% -10%, rgba(255, 250, 220, .4), transparent 70%),
+		repeating-linear-gradient(90deg, #22683a 0 84px, #1c5a32 84px 168px);
+	box-shadow: inset 0 0 60px rgba(0, 0, 0, .4);
+	border-radius: 14px;
+	padding: clamp(16px, 3vw, 26px);
+	font-family: "LBP Oswald", Oswald, "Arial Narrow", sans-serif;
+	line-height: 1.35;
+	overflow: hidden;
+}
+/* Halfway line and centre circle. */
+.lavabp--stadium::before {
+	content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--st-chalk); pointer-events: none;
+}
+.lavabp--stadium::after {
+	content: ""; position: absolute; left: 50%; top: 50%; width: 170px; height: 170px; border: 2px solid var(--st-chalk);
+	border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none;
+}
+.lavabp--stadium > * { position: relative; z-index: 1; }
+.lavabp--stadium a { color: inherit; }
+
+/* Header: scoreboard boxes. */
+.lavabp--stadium .lavabp-media { border: 3px solid #2d322e; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 0 rgba(0, 0, 0, .45); }
+.lavabp--stadium .lavabp-info {
+	background: var(--st-board); border: 2px solid #2d322e; border-radius: 6px;
+	box-shadow: 0 4px 0 rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(255, 255, 255, .05);
+	padding: 14px 16px;
+}
+.lavabp--stadium .lavabp-title { font-family: "LBP Bebas", "Bebas Neue", sans-serif; font-weight: 400; font-size: 1.9rem; letter-spacing: .04em; line-height: 1; color: #fff; margin: .15em 0 .3em; }
+.lavabp--stadium .lavabp-title a { text-decoration: none; }
+.lavabp--stadium .lavabp-badge { font-weight: 600; font-size: .8rem; letter-spacing: .2em; color: var(--st-amber); }
+.lavabp--stadium .lavabp-badge--live {
+	color: #fff; background: var(--st-red); border-radius: 4px; padding: .15em .6em; letter-spacing: .14em;
+	animation: lavabp-st-pulse 1.6s ease-in-out infinite;
+}
+@keyframes lavabp-st-pulse { 50% { box-shadow: 0 0 12px rgba(230, 57, 70, .9); } }
+@media (prefers-reduced-motion: reduce) { .lavabp--stadium .lavabp-badge--live { animation: none; } }
+.lavabp--stadium .lavabp-badge--ended, .lavabp--stadium .lavabp-badge--unscheduled { color: #9aa39d; }
+.lavabp--stadium .lavabp-status { display: block; }
+.lavabp--stadium .lavabp-countdown { display: block; margin: .4em 0 .2em; }
+.lavabp--stadium .lavabp-cd-label { display: block; color: #9aa39d; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; }
+.lavabp--stadium .lavabp-cd-time {
+	display: inline-block; margin-top: 3px;
+	font-family: "LBP Bebas", sans-serif; font-size: 2.1rem; line-height: 1; letter-spacing: .04em;
+	color: var(--st-amber); text-shadow: 0 0 10px rgba(255, 184, 28, .85);
+	background: #030403; border-radius: 4px; padding: 4px 10px 1px;
+}
+.lavabp--stadium .lavabp-time { color: #c6ccc8; }
+.lavabp--stadium .lavabp-stats { color: #fff; letter-spacing: .02em; }
+.lavabp--stadium .lavabp-stats strong { color: var(--st-amber); }
+.lavabp--stadium .lavabp-btn {
+	background: var(--st-amber); color: #111; text-decoration: none;
+	font-family: "LBP Bebas", sans-serif; font-size: 1.35rem; letter-spacing: .06em; line-height: 1;
+	padding: .55em 1.1em .45em; border-radius: 4px; margin-top: .35em; box-shadow: 0 3px 0 rgba(0, 0, 0, .45);
+}
+.lavabp--stadium .lavabp-btn:hover { filter: brightness(1.08); color: #111; }
+.lavabp--stadium a:focus-visible { outline: 3px solid var(--st-amber); outline-offset: 3px; }
+
+/* Spots: jerseys with a team-colour band and spot number. */
+.lavabp--stadium .lavabp-h {
+	display: inline-block; font-family: "LBP Bebas", sans-serif; font-weight: 400; font-size: 1.6rem; letter-spacing: .06em;
+	color: #fff; background: var(--st-board); border: 2px solid #2d322e; border-radius: 6px; padding: .15em .6em 0; margin: 0 0 .6em;
+}
+.lavabp--stadium .lavabp-grid { gap: 7px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); counter-reset: lbpspot; }
+.lavabp--stadium .lavabp-spot {
+	--tc: var(--st-red);
+	position: relative; min-height: 92px;
+	flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center;
+	padding: 24px 8px 10px;
+	border-radius: 6px; border: 2px solid #2d322e;
+	background: linear-gradient(180deg, #171a1c, #0b0d0e);
+	box-shadow: inset 0 6px 0 var(--tc), 0 3px 0 rgba(0, 0, 0, .45);
+}
+.lavabp--stadium .lavabp-spot:nth-child(4n+2) { --tc: var(--st-blue); }
+.lavabp--stadium .lavabp-spot:nth-child(4n+3) { --tc: var(--st-amber); }
+.lavabp--stadium .lavabp-spot:nth-child(4n+4) { --tc: #f1f1f1; }
+.lavabp--stadium .lavabp-spot::before {
+	counter-increment: lbpspot; content: "#" counter(lbpspot, decimal-leading-zero);
+	position: absolute; top: 9px; left: 7px; font-weight: 600; font-size: 10px; line-height: 1; color: #8d958f;
+}
+.lavabp--stadium .lavabp-spot__name {
+	font-family: "LBP Bebas", sans-serif; font-size: 1.15rem; letter-spacing: .04em; line-height: 1.05;
+	text-transform: uppercase; color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, .5);
+}
+.lavabp--stadium .lavabp-spot__price { color: var(--st-amber); font-weight: 600; font-size: .85rem; }
+.lavabp--stadium .lavabp-spot__state { color: #8d958f; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+.lavabp--stadium .lavabp-spot.is-sold:not(.is-tally) {
+	opacity: 1;
+	background: repeating-linear-gradient(135deg, #0d0f10 0 7px, #121516 7px 14px);
+	border-color: #23272a; box-shadow: inset 0 6px 0 rgba(255, 255, 255, .08);
+}
+.lavabp--stadium .lavabp-spot.is-sold:not(.is-tally) .lavabp-spot__name { color: #5d6466; text-decoration-color: var(--st-red); text-decoration-thickness: 3px; }
+.lavabp--stadium .lavabp-spot.is-sold:not(.is-tally) .lavabp-spot__state { color: var(--st-red); }
+.lavabp--stadium .lavabp-note { color: #dfe6e1; }
+
+/* Listing */
+.lavabp--stadium .lavabp-card { background: var(--st-board); border: 2px solid #2d322e; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 0 rgba(0, 0, 0, .45); }
+.lavabp--stadium .lavabp-card__body { padding: 12px 14px 14px; }
+.lavabp--stadium .lavabp-card .lavabp-title { font-size: 1.45rem; }
+.lavabp--stadium .lavabp-card .lavabp-cd-time { font-size: 1.5rem; }
+.lavabp--stadium .lavabp-card .lavabp-btn { font-size: 1.1rem; }
+.lavabp--stadium .lavabp-link { color: var(--st-amber); }
+.lavabp--stadium .lavabp-empty { color: #fff; }

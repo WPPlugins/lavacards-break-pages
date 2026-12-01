@@ -1,0 +1,89 @@
+/* lava.cards Break Pages — Refractor: the lava.cards Refractor board (chrome with a rainbow prism shine, for Topps Chrome and Prizm). */
+@font-face { font-family: "LBP Rajdhani"; src: url("../fonts/rajdhani-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "LBP Rajdhani"; src: url("../fonts/rajdhani-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+.lavabp--refractor {
+	--rf-prism: linear-gradient(135deg, #ff3d7f, #ffb800, #1ed98a, #2f8cff, #a35bff, #ff3d7f);
+	--rf-chrome: linear-gradient(180deg, #f4f6f9 0%, #b9c0ca 45%, #8a929d 52%, #dfe3e9 100%);
+	--rf-muted: #9aa2ad;
+	color: #f4f6f9;
+	position: relative; overflow: hidden;
+	background: linear-gradient(135deg, #242830, #0c0e12);
+	border-radius: 12px;
+	padding: clamp(16px, 3vw, 26px);
+	font-family: "LBP Rajdhani", Rajdhani, system-ui, sans-serif;
+	font-weight: 600;
+	line-height: 1.35;
+}
+.lavabp--refractor::before {
+	content: ""; position: absolute; inset: -50%; pointer-events: none;
+	background: linear-gradient(115deg, transparent 40%, rgba(255, 90, 140, .10) 45%, rgba(255, 214, 90, .12) 48%, rgba(90, 255, 180, .12) 51%, rgba(90, 170, 255, .12) 54%, rgba(190, 110, 255, .10) 57%, transparent 62%);
+	animation: lavabp-rf-sweep 6s linear infinite;
+}
+@keyframes lavabp-rf-sweep { from { transform: translateX(-30%); } to { transform: translateX(30%); } }
+.lavabp--refractor > * { position: relative; }
+.lavabp--refractor a { color: inherit; }
+
+.lavabp--refractor .lavabp-media { border-radius: 8px; overflow: hidden; border: 3px solid transparent; background: var(--rf-prism) border-box; box-shadow: 0 6px 18px rgba(0, 0, 0, .5); }
+.lavabp--refractor .lavabp-info {
+	background: var(--rf-chrome); color: #20242b;
+	border: 1px solid #fff; border-radius: 8px; padding: 14px 20px;
+	box-shadow: 0 2px 0 #3d434c, 0 6px 16px rgba(0, 0, 0, .45), inset 0 1px 0 #fff;
+}
+.lavabp--refractor .lavabp-title { font-weight: 700; letter-spacing: .05em; text-transform: uppercase; line-height: 1.05; color: #20242b; margin: .15em 0 .3em; }
+.lavabp--refractor .lavabp-title a { text-decoration: none; }
+.lavabp--refractor .lavabp-badge { font-weight: 700; font-size: .85rem; letter-spacing: .2em; color: #3b4250; }
+.lavabp--refractor .lavabp-badge--live { color: #fff; background: var(--rf-prism); background-size: 200% 100%; padding: .1em .6em; border-radius: 4px; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); animation: lavabp-rf-text 4s linear infinite; }
+@keyframes lavabp-rf-text { to { background-position: 200% 0; } }
+.lavabp--refractor .lavabp-badge--ended, .lavabp--refractor .lavabp-badge--unscheduled { color: #6a717c; }
+.lavabp--refractor .lavabp-cd-label { color: #4a515c; font-size: .9rem; }
+.lavabp--refractor .lavabp-cd-time { font-weight: 700; font-size: 1.6rem; color: #1b1f25; text-shadow: 0 1px 0 rgba(255, 255, 255, .7); font-variant-numeric: tabular-nums; }
+.lavabp--refractor .lavabp-time { color: #3b4250; }
+.lavabp--refractor .lavabp-stats { color: #20242b; }
+.lavabp--refractor .lavabp-stats strong { background: linear-gradient(90deg, #ff3d7f, #e09a00, #13b673, #2f8cff, #a35bff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-size: 1.1em; }
+.lavabp--refractor .lavabp-btn {
+	background: linear-gradient(160deg, #262b33, #13161b) padding-box, var(--rf-prism) border-box; border: 2px solid transparent;
+	color: #f4f6f9; text-decoration: none; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+	padding: .6em 1.4em; border-radius: 6px; margin-top: .35em; box-shadow: 0 4px 12px rgba(0, 0, 0, .4);
+}
+.lavabp--refractor .lavabp-btn:hover { color: #fff; filter: brightness(1.2); }
+.lavabp--refractor a:focus-visible { outline: 2px solid #2f8cff; outline-offset: 3px; }
+.lavabp--refractor .lavabp-info .lavabp-actions { color: #20242b; }
+
+.lavabp--refractor .lavabp-h { font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 .6em; background: var(--rf-prism); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
+.lavabp--refractor .lavabp-grid { gap: 8px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.lavabp--refractor .lavabp-spot {
+	position: relative; min-height: 92px; overflow: hidden;
+	flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center;
+	padding: 12px 8px; border-radius: 6px; border: 2px solid transparent;
+	background: linear-gradient(160deg, #262b33, #13161b) padding-box, var(--rf-prism) border-box;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, .5);
+}
+.lavabp--refractor .lavabp-spot::before {
+	content: ""; position: absolute; top: 0; bottom: 0; left: -150%; width: 120%; pointer-events: none;
+	background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .22) 45%, rgba(170, 220, 255, .18) 52%, transparent 65%);
+	animation: lavabp-rf-shine 4.5s ease-in-out infinite;
+}
+.lavabp--refractor .lavabp-spot:nth-child(2n)::before { animation-delay: -1.5s; }
+.lavabp--refractor .lavabp-spot:nth-child(3n)::before { animation-delay: -3s; }
+@keyframes lavabp-rf-shine { 0%, 55% { left: -150%; } 100% { left: 130%; } }
+.lavabp--refractor .lavabp-spot__name { font-weight: 700; font-size: 1.05rem; line-height: 1.05; letter-spacing: .03em; text-transform: uppercase; color: #f4f6f9; text-shadow: 0 2px 4px rgba(0, 0, 0, .8); }
+.lavabp--refractor .lavabp-spot__price { font-weight: 700; color: #ffd36b; }
+.lavabp--refractor .lavabp-spot__state { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--rf-muted); }
+.lavabp--refractor .lavabp-spot.is-sold:not(.is-tally) { opacity: 1; background: linear-gradient(160deg, #1a1d22, #0e1013) padding-box, linear-gradient(135deg, #4a4f58, #2a2e35) border-box; box-shadow: none; }
+.lavabp--refractor .lavabp-spot.is-sold::before { display: none; }
+.lavabp--refractor .lavabp-spot.is-sold:not(.is-tally) .lavabp-spot__name { color: #5c626d; text-shadow: none; text-decoration-color: #ff3d7f; text-decoration-thickness: 2px; }
+.lavabp--refractor .lavabp-spot.is-sold:not(.is-tally) .lavabp-spot__state { color: #ff3d7f; }
+.lavabp--refractor .lavabp-note { color: var(--rf-muted); }
+
+.lavabp--refractor .lavabp-card { background: linear-gradient(160deg, #262b33, #13161b) padding-box, var(--rf-prism) border-box; border: 2px solid transparent; border-radius: 10px; overflow: hidden; }
+.lavabp--refractor .lavabp-card__body { padding: 12px 14px 16px; }
+.lavabp--refractor .lavabp-card .lavabp-title { color: #f4f6f9; }
+.lavabp--refractor .lavabp-card .lavabp-badge { color: #c9ced6; }
+.lavabp--refractor .lavabp-card .lavabp-cd-label, .lavabp--refractor .lavabp-card .lavabp-time { color: var(--rf-muted); }
+.lavabp--refractor .lavabp-card .lavabp-cd-time { color: #f4f6f9; text-shadow: none; }
+.lavabp--refractor .lavabp-card .lavabp-stats { color: #f4f6f9; }
+.lavabp--refractor .lavabp-card .lavabp-btn { padding: .5em 1.1em; font-size: .9rem; }
+.lavabp--refractor .lavabp-link { color: #7fc3ff; }
+.lavabp--refractor .lavabp-empty { color: var(--rf-muted); }
+@media (prefers-reduced-motion: reduce) { .lavabp--refractor::before, .lavabp--refractor .lavabp-spot::before, .lavabp--refractor .lavabp-badge--live { animation: none; } }

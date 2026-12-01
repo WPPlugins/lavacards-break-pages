@@ -1,0 +1,72 @@
+/* lava.cards Break Pages — Storybook: the lava.cards Storybook board (pastel and sparkles, for Disney and Lorcana nights). */
+@font-face { font-family: "LBP Fredoka"; src: url("../fonts/fredoka.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
+
+.lavabp--storybook {
+	--sb-gold: #ffd98a; --sb-pink: #ff9fd6; --sb-lilac: #c9b6ff; --sb-cream: #fff7fb; --sb-muted: #d9c9ff;
+	--sb-panel: linear-gradient(135deg, rgba(43, 27, 94, .92), rgba(78, 45, 138, .92));
+	color: var(--sb-cream);
+	background:
+		radial-gradient(2px 2px at 12% 20%, #fff3c4, transparent),
+		radial-gradient(1.5px 1.5px at 76% 12%, #ffc6ea, transparent),
+		radial-gradient(2px 2px at 44% 70%, #c9b6ff, transparent),
+		radial-gradient(1.5px 1.5px at 90% 64%, #fff3c4, transparent),
+		radial-gradient(1px 1px at 26% 86%, #ffc6ea, transparent),
+		radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201, 182, 255, .22), transparent 70%),
+		linear-gradient(180deg, #1d1446, #120c2e);
+	border-radius: 24px;
+	padding: clamp(16px, 3vw, 26px);
+	font-family: "LBP Fredoka", Fredoka, system-ui, sans-serif;
+	font-weight: 500;
+	line-height: 1.4;
+}
+.lavabp--storybook a { color: inherit; }
+
+.lavabp--storybook .lavabp-media { border-radius: 22px; overflow: hidden; border: 2px solid var(--sb-gold); box-shadow: 0 0 14px rgba(255, 182, 225, .45); }
+.lavabp--storybook .lavabp-info {
+	background: var(--sb-panel); border: 2px solid var(--sb-gold); border-radius: 28px; padding: 16px 24px;
+	box-shadow: 0 0 14px rgba(255, 182, 225, .45), inset 0 0 10px rgba(255, 255, 255, .08);
+}
+.lavabp--storybook .lavabp-title { font-weight: 700; line-height: 1.15; margin: .15em 0 .3em; color: var(--sb-cream); }
+.lavabp--storybook .lavabp-title a { text-decoration: none; }
+.lavabp--storybook .lavabp-badge { font-weight: 700; font-size: .8rem; letter-spacing: .08em; color: var(--sb-gold); text-shadow: 0 0 8px rgba(255, 217, 138, .6); }
+.lavabp--storybook .lavabp-badge--live { color: #2b1b5e; background: linear-gradient(90deg, var(--sb-gold), var(--sb-pink)); border-radius: 999px; padding: .15em .7em; text-shadow: none; }
+.lavabp--storybook .lavabp-badge--live::before { content: "✦ "; }
+.lavabp--storybook .lavabp-badge--ended, .lavabp--storybook .lavabp-badge--unscheduled { color: #8c7fae; text-shadow: none; }
+.lavabp--storybook .lavabp-cd-label { color: var(--sb-muted); font-size: .85rem; }
+.lavabp--storybook .lavabp-cd-time { font-weight: 700; font-size: 1.35rem; color: var(--sb-pink); text-shadow: 0 0 8px rgba(255, 159, 214, .7); font-variant-numeric: tabular-nums; }
+.lavabp--storybook .lavabp-time { color: var(--sb-muted); }
+.lavabp--storybook .lavabp-stats strong { color: var(--sb-pink); }
+.lavabp--storybook .lavabp-btn {
+	background: linear-gradient(90deg, var(--sb-gold), var(--sb-pink), var(--sb-lilac)); color: #2b1b5e; text-decoration: none;
+	font-weight: 700; padding: .65em 1.5em; border-radius: 999px; margin-top: .35em; box-shadow: 0 0 16px rgba(255, 159, 214, .5);
+}
+.lavabp--storybook .lavabp-btn:hover { filter: brightness(1.06); color: #2b1b5e; }
+.lavabp--storybook a:focus-visible { outline: 2px solid var(--sb-gold); outline-offset: 3px; }
+
+.lavabp--storybook .lavabp-h { font-weight: 700; color: var(--sb-gold); margin: 0 0 .6em; text-shadow: 0 0 8px rgba(255, 217, 138, .6); }
+.lavabp--storybook .lavabp-h::before { content: "✦ "; color: var(--sb-pink); }
+.lavabp--storybook .lavabp-grid { gap: 9px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.lavabp--storybook .lavabp-spot {
+	position: relative; min-height: 92px;
+	flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center;
+	padding: 14px 10px;
+	border-radius: 18px; border: 2px solid rgba(255, 182, 225, .75);
+	background: linear-gradient(160deg, rgba(58, 36, 120, .94), rgba(33, 22, 78, .94));
+	box-shadow: 0 0 10px rgba(201, 182, 255, .35), inset 0 0 14px rgba(255, 255, 255, .06);
+}
+.lavabp--storybook .lavabp-spot::before { content: "✦"; position: absolute; top: 4px; left: 9px; font-size: 11px; color: var(--sb-gold); text-shadow: 0 0 6px rgba(255, 217, 138, .9); }
+.lavabp--storybook .lavabp-spot::after { content: "✧"; position: absolute; bottom: 3px; right: 9px; font-size: 10px; color: #ffc6ea; }
+.lavabp--storybook .lavabp-spot__name { font-weight: 600; font-size: .95rem; line-height: 1.15; color: var(--sb-cream); text-shadow: 0 0 10px rgba(255, 159, 214, .6); }
+.lavabp--storybook .lavabp-spot__price { font-weight: 700; font-size: .85rem; color: var(--sb-gold); }
+.lavabp--storybook .lavabp-spot__state { font-size: .75rem; color: var(--sb-muted); }
+.lavabp--storybook .lavabp-spot.is-sold:not(.is-tally) { opacity: 1; background: linear-gradient(160deg, rgba(40, 32, 62, .9), rgba(24, 19, 40, .9)); border-color: rgba(201, 182, 255, .3); box-shadow: none; }
+.lavabp--storybook .lavabp-spot.is-sold::before, .lavabp--storybook .lavabp-spot.is-sold::after { color: rgba(201, 182, 255, .35); text-shadow: none; }
+.lavabp--storybook .lavabp-spot.is-sold:not(.is-tally) .lavabp-spot__name { color: #8c7fae; text-shadow: none; text-decoration-color: var(--sb-pink); text-decoration-thickness: 2px; }
+.lavabp--storybook .lavabp-spot.is-sold:not(.is-tally) .lavabp-spot__state { color: var(--sb-pink); }
+.lavabp--storybook .lavabp-note { color: var(--sb-muted); }
+
+.lavabp--storybook .lavabp-card { background: var(--sb-panel); border: 2px solid var(--sb-gold); border-radius: 22px; overflow: hidden; }
+.lavabp--storybook .lavabp-card__body { padding: 12px 16px 16px; }
+.lavabp--storybook .lavabp-card .lavabp-btn { padding: .55em 1.2em; font-size: .9rem; }
+.lavabp--storybook .lavabp-link { color: var(--sb-gold); }
+.lavabp--storybook .lavabp-empty { color: var(--sb-muted); }

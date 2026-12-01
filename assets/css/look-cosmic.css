@@ -1,0 +1,74 @@
+/* lava.cards Break Pages — Cosmic: the lava.cards Cosmic board (nebula, planets and glowing stars, for sci-fi and space sets). */
+@font-face { font-family: "LBP Orbit"; src: url("../fonts/orbitron-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "LBP Orbit"; src: url("../fonts/orbitron-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "LBP Space Grotesk"; src: url("../fonts/space-grotesk.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+.lavabp--cosmic {
+	--cs-cyan: #7fe8ff; --cs-violet: #c48bff; --cs-pink: #ff7ac8; --cs-text: #e9e6ff; --cs-muted: #a99bd8;
+	color: var(--cs-text);
+	background:
+		radial-gradient(1.5px 1.5px at 10% 20%, #fff, transparent),
+		radial-gradient(2px 2px at 70% 14%, #7fe8ff, transparent),
+		radial-gradient(1px 1px at 40% 60%, #fff, transparent),
+		radial-gradient(1.5px 1.5px at 88% 80%, #c9b6ff, transparent),
+		radial-gradient(1px 1px at 22% 90%, #fff, transparent),
+		radial-gradient(ellipse 45% 70% at 18% 30%, rgba(160, 60, 255, .33), transparent 70%),
+		radial-gradient(ellipse 40% 60% at 85% 75%, rgba(0, 190, 255, .27), transparent 70%),
+		radial-gradient(ellipse 30% 40% at 60% 20%, rgba(255, 80, 170, .21), transparent 70%),
+		linear-gradient(160deg, #0a0622, #03020e);
+	border-radius: 16px;
+	padding: clamp(16px, 3vw, 26px);
+	font-family: "LBP Space Grotesk", "Space Grotesk", system-ui, sans-serif;
+	line-height: 1.45;
+}
+.lavabp--cosmic a { color: inherit; }
+
+.lavabp--cosmic .lavabp-media { border-radius: 16px; overflow: hidden; border: 1px solid rgba(127, 232, 255, .55); box-shadow: 0 0 18px rgba(160, 60, 255, .45); }
+.lavabp--cosmic .lavabp-info {
+	background: rgba(8, 6, 28, .82); border: 1px solid rgba(127, 232, 255, .55); border-radius: 22px; padding: 16px 22px;
+	box-shadow: 0 0 16px rgba(160, 60, 255, .45), inset 0 0 12px rgba(127, 232, 255, .15);
+}
+.lavabp--cosmic .lavabp-title { font-family: "LBP Orbit", sans-serif; font-weight: 800; letter-spacing: .05em; line-height: 1.2; color: var(--cs-text); margin: .2em 0 .35em; }
+.lavabp--cosmic .lavabp-title a { text-decoration: none; }
+.lavabp--cosmic .lavabp-badge { font-family: "LBP Orbit", sans-serif; font-weight: 600; font-size: .68rem; letter-spacing: .24em; color: var(--cs-cyan); text-shadow: 0 0 8px rgba(127, 232, 255, .7); }
+.lavabp--cosmic .lavabp-badge--live { color: #fff; background: linear-gradient(90deg, #a03cff, #ff7ac8); padding: .25em .8em; border-radius: 999px; text-shadow: none; box-shadow: 0 0 12px rgba(255, 122, 200, .7); }
+.lavabp--cosmic .lavabp-badge--ended, .lavabp--cosmic .lavabp-badge--unscheduled { color: #57507a; text-shadow: none; }
+.lavabp--cosmic .lavabp-cd-label { color: var(--cs-muted); font-size: .85rem; }
+.lavabp--cosmic .lavabp-cd-time { font-family: "LBP Orbit", sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--cs-violet); text-shadow: 0 0 10px rgba(196, 139, 255, .9); font-variant-numeric: tabular-nums; }
+.lavabp--cosmic .lavabp-time { color: var(--cs-muted); }
+.lavabp--cosmic .lavabp-stats strong { color: var(--cs-cyan); text-shadow: 0 0 8px rgba(127, 232, 255, .6); }
+.lavabp--cosmic .lavabp-btn {
+	background: linear-gradient(90deg, var(--cs-cyan), var(--cs-violet), var(--cs-pink)); color: #0a0622; text-decoration: none;
+	font-family: "LBP Orbit", sans-serif; font-weight: 800; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase;
+	padding: .8em 1.5em; border-radius: 999px; margin-top: .4em; box-shadow: 0 0 18px rgba(196, 139, 255, .55);
+}
+.lavabp--cosmic .lavabp-btn:hover { filter: brightness(1.1); color: #0a0622; }
+.lavabp--cosmic a:focus-visible { outline: 2px solid var(--cs-cyan); outline-offset: 3px; }
+
+.lavabp--cosmic .lavabp-h { font-family: "LBP Orbit", sans-serif; font-weight: 800; font-size: 1.1rem; letter-spacing: .14em; text-transform: uppercase; color: var(--cs-cyan); text-shadow: 0 0 10px rgba(127, 232, 255, .7); margin: 0 0 .8em; }
+.lavabp--cosmic .lavabp-grid { gap: 9px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.lavabp--cosmic .lavabp-spot {
+	position: relative; min-height: 92px;
+	flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center;
+	padding: 14px 10px; border-radius: 14px; border: 1px solid rgba(196, 139, 255, .6);
+	background: radial-gradient(ellipse at 30% 0%, rgba(120, 70, 220, .45), transparent 60%), linear-gradient(170deg, rgba(20, 14, 58, .94), rgba(6, 4, 24, .94));
+	box-shadow: 0 0 12px rgba(160, 60, 255, .35), inset 0 0 16px rgba(127, 232, 255, .1);
+}
+.lavabp--cosmic .lavabp-spot:nth-child(2n) { border-color: rgba(127, 232, 255, .6); box-shadow: 0 0 12px rgba(0, 190, 255, .3), inset 0 0 16px rgba(196, 139, 255, .1); }
+.lavabp--cosmic .lavabp-spot::before { content: "✦"; position: absolute; top: 5px; left: 9px; font-size: 9px; color: var(--cs-cyan); text-shadow: 0 0 6px var(--cs-cyan); }
+.lavabp--cosmic .lavabp-spot::after { content: ""; position: absolute; width: 5px; height: 5px; border-radius: 50%; bottom: 7px; right: 9px; background: var(--cs-pink); box-shadow: 0 0 6px var(--cs-pink); }
+.lavabp--cosmic .lavabp-spot__name { font-family: "LBP Orbit", sans-serif; font-weight: 600; font-size: .78rem; letter-spacing: .04em; line-height: 1.3; color: #f1eeff; text-shadow: 0 0 10px rgba(196, 139, 255, .8); }
+.lavabp--cosmic .lavabp-spot__price { font-weight: 700; color: var(--cs-cyan); font-size: .85rem; }
+.lavabp--cosmic .lavabp-spot__state { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--cs-muted); }
+.lavabp--cosmic .lavabp-spot.is-sold:not(.is-tally) { opacity: 1; background: linear-gradient(170deg, rgba(14, 10, 34, .92), rgba(5, 4, 16, .92)); border-color: rgba(110, 100, 160, .3); box-shadow: none; }
+.lavabp--cosmic .lavabp-spot.is-sold::before, .lavabp--cosmic .lavabp-spot.is-sold::after { opacity: .25; }
+.lavabp--cosmic .lavabp-spot.is-sold:not(.is-tally) .lavabp-spot__name { color: #57507a; text-shadow: none; text-decoration-color: var(--cs-cyan); text-decoration-thickness: 2px; }
+.lavabp--cosmic .lavabp-spot.is-sold:not(.is-tally) .lavabp-spot__state { color: var(--cs-pink); }
+.lavabp--cosmic .lavabp-note { color: var(--cs-muted); }
+
+.lavabp--cosmic .lavabp-card { background: rgba(8, 6, 28, .82); border: 1px solid rgba(127, 232, 255, .45); border-radius: 18px; overflow: hidden; box-shadow: 0 0 14px rgba(160, 60, 255, .35); }
+.lavabp--cosmic .lavabp-card__body { padding: 12px 16px 16px; }
+.lavabp--cosmic .lavabp-card .lavabp-title { font-size: 1.05rem; }
+.lavabp--cosmic .lavabp-card .lavabp-btn { padding: .65em 1.2em; font-size: .72rem; }
+.lavabp--cosmic .lavabp-link { color: var(--cs-cyan); }
+.lavabp--cosmic .lavabp-empty { color: var(--cs-muted); }

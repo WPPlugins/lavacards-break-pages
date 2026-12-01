@@ -1,0 +1,90 @@
+/* lava.cards Break Pages — Hero: the lava.cards Hero board (comic-book halftone and POW! bursts, for Marvel and DC). */
+@font-face { font-family: "LBP Bangers"; src: url("../fonts/bangers.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "LBP Space Grotesk"; src: url("../fonts/space-grotesk.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+.lavabp--hero {
+	--hr-red: #e4202f; --hr-blue: #2a5cff; --hr-yellow: #ffd400; --hr-ink: #111; --hr-paper: #fffdf5;
+	color: #fff;
+	background:
+		radial-gradient(rgba(255, 255, 255, .13) 1.3px, transparent 1.7px) 0 0 / 9px 9px,
+		repeating-conic-gradient(from 0deg at 50% 30%, rgba(255, 255, 255, .06) 0deg 3deg, transparent 3deg 11deg),
+		radial-gradient(ellipse at 50% 30%, #2a5cff 0%, #1638b8 45%, #0b1d6e 100%);
+	border: 4px solid var(--hr-ink);
+	box-shadow: 0 0 0 3px var(--hr-yellow), 7px 7px 0 3px var(--hr-ink);
+	border-radius: 4px;
+	padding: clamp(16px, 3vw, 26px);
+	font-family: "LBP Space Grotesk", "Space Grotesk", system-ui, sans-serif;
+	line-height: 1.4;
+}
+.lavabp--hero.lavabp--wide { border-left: 0; border-right: 0; box-shadow: none; border-top: 4px solid var(--hr-ink); border-bottom: 4px solid var(--hr-ink); }
+.lavabp--hero a { color: inherit; }
+
+.lavabp--hero .lavabp-media { border: 3px solid var(--hr-ink); box-shadow: 5px 5px 0 var(--hr-ink); rotate: -1deg; background: var(--hr-ink); }
+.lavabp--hero .lavabp-info {
+	background: radial-gradient(rgba(17, 17, 17, .1) 1.1px, transparent 1.5px) 0 0 / 6px 6px, var(--hr-paper);
+	color: var(--hr-ink); border: 3px solid var(--hr-ink); border-radius: 4px; box-shadow: 5px 5px 0 var(--hr-ink);
+	padding: 14px 20px;
+}
+.lavabp--hero .lavabp-title { font-family: "LBP Bangers", Bangers, sans-serif; font-weight: 400; letter-spacing: .03em; line-height: 1; color: var(--hr-ink); margin: .2em 0 .3em; }
+.lavabp--hero .lavabp-title a { text-decoration: none; }
+.lavabp--hero .lavabp-badge { font-family: "LBP Bangers", sans-serif; font-weight: 400; font-size: 1rem; letter-spacing: .1em; color: #fff; background: var(--hr-blue); border: 2px solid var(--hr-ink); padding: .05em .5em 0; display: inline-block; rotate: -3deg; }
+.lavabp--hero .lavabp-badge--live { background: var(--hr-red); animation: lavabp-hero-pulse 1.4s ease-in-out infinite; }
+@keyframes lavabp-hero-pulse { 50% { scale: 1.1; } }
+.lavabp--hero .lavabp-badge--ended, .lavabp--hero .lavabp-badge--unscheduled { background: #474e72; }
+.lavabp--hero .lavabp-cd-label { font-family: "LBP Bangers", sans-serif; letter-spacing: .1em; color: var(--hr-ink); }
+.lavabp--hero .lavabp-cd-time { font-family: "LBP Bangers", sans-serif; font-size: 1.7rem; letter-spacing: .03em; color: var(--hr-red); text-shadow: 2px 2px 0 var(--hr-ink); font-variant-numeric: tabular-nums; }
+.lavabp--hero .lavabp-time { color: #333; font-weight: 600; }
+.lavabp--hero .lavabp-stats strong { font-family: "LBP Bangers", sans-serif; font-weight: 400; font-size: 1.3rem; letter-spacing: .04em; color: var(--hr-blue); }
+.lavabp--hero .lavabp-btn {
+	background: var(--hr-yellow); color: var(--hr-ink); text-decoration: none; border: 3px solid var(--hr-ink);
+	font-family: "LBP Bangers", sans-serif; font-size: 1.35rem; letter-spacing: .06em; line-height: 1;
+	padding: .45em 1.1em .35em; margin-top: .35em; box-shadow: 4px 4px 0 var(--hr-ink); transform: skew(-7deg);
+}
+.lavabp--hero .lavabp-btn:hover { background: #ffe04d; color: var(--hr-ink); }
+.lavabp--hero a:focus-visible { outline: 3px solid var(--hr-red); outline-offset: 3px; }
+.lavabp--hero .lavabp-info .lavabp-actions { color: var(--hr-ink); }
+
+.lavabp--hero .lavabp-h {
+	display: inline-block; font-family: "LBP Bangers", sans-serif; font-weight: 400; font-size: 1.7rem; letter-spacing: .05em;
+	color: var(--hr-ink); background: var(--hr-yellow); border: 3px solid var(--hr-ink); box-shadow: 4px 4px 0 var(--hr-ink);
+	padding: .1em .6em 0; margin: 0 0 .8em; transform: skew(-7deg);
+}
+.lavabp--hero .lavabp-grid { gap: 11px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.lavabp--hero .lavabp-spot {
+	--tc: var(--hr-red); --rot: -1.2deg;
+	position: relative; min-height: 96px; overflow: hidden;
+	flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center;
+	padding: 18px 8px 10px; rotate: var(--rot); color: var(--hr-ink);
+	background: radial-gradient(rgba(17, 17, 17, .12) 1.1px, transparent 1.5px) 0 0 / 6px 6px, linear-gradient(165deg, #fffdf5, #fff0c9);
+	border: 3px solid var(--hr-ink); border-radius: 3px;
+	box-shadow: inset 0 8px 0 var(--tc), inset 0 11px 0 var(--hr-ink), 4px 4px 0 var(--hr-ink);
+}
+.lavabp--hero .lavabp-spot:nth-child(3n+2) { --tc: var(--hr-blue); --rot: .9deg; }
+.lavabp--hero .lavabp-spot:nth-child(3n+3) { --tc: var(--hr-yellow); --rot: -.4deg; }
+.lavabp--hero .lavabp-spot:nth-child(4n) { --rot: 1.4deg; }
+.lavabp--hero .lavabp-spot__name { font-family: "LBP Bangers", sans-serif; font-weight: 400; font-size: 1.3rem; line-height: 1.02; letter-spacing: .03em; color: var(--hr-ink); }
+.lavabp--hero .lavabp-spot__more { color: #333; opacity: 1; }
+.lavabp--hero .lavabp-spot__price { font-family: "LBP Bangers", sans-serif; font-size: 1.05rem; letter-spacing: .04em; color: var(--hr-red); }
+.lavabp--hero .lavabp-spot__state { font-weight: 700; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: #555; }
+.lavabp--hero .lavabp-spot.is-sold:not(.is-tally) {
+	opacity: 1; color: #8f96b8;
+	background: radial-gradient(rgba(255, 255, 255, .09) 1.1px, transparent 1.5px) 0 0 / 6px 6px, linear-gradient(165deg, #2b3150, #141729);
+	box-shadow: inset 0 8px 0 #474e72, inset 0 11px 0 var(--hr-ink), 4px 4px 0 var(--hr-ink);
+}
+.lavabp--hero .lavabp-spot.is-sold:not(.is-tally)::after {
+	content: "SOLD"; position: absolute; top: 15px; right: -27px; line-height: 1.3; padding: 1px 26px 0; transform: rotate(38deg);
+	background: var(--hr-red); color: #fff; border: 2px solid var(--hr-ink); font-family: "LBP Bangers", sans-serif; font-size: 12px; letter-spacing: .12em;
+}
+.lavabp--hero .lavabp-spot.is-sold:not(.is-tally) .lavabp-spot__name { color: #8f96b8; text-decoration-color: var(--hr-red); text-decoration-thickness: 3px; }
+.lavabp--hero .lavabp-spot.is-sold:not(.is-tally) .lavabp-spot__more { color: #8f96b8; }
+.lavabp--hero .lavabp-spot.is-sold:not(.is-tally) .lavabp-spot__state { color: #8f96b8; }
+.lavabp--hero .lavabp-note { color: #fff; font-weight: 600; }
+
+.lavabp--hero .lavabp-card { background: var(--hr-paper); color: var(--hr-ink); border: 3px solid var(--hr-ink); box-shadow: 5px 5px 0 var(--hr-ink); overflow: hidden; }
+.lavabp--hero .lavabp-card__media { border-bottom: 3px solid var(--hr-ink); }
+.lavabp--hero .lavabp-card__body { padding: 12px 14px 16px; }
+.lavabp--hero .lavabp-card .lavabp-title { font-size: 1.6rem; }
+.lavabp--hero .lavabp-card .lavabp-btn { font-size: 1.1rem; }
+.lavabp--hero .lavabp-link { color: var(--hr-blue); font-weight: 700; }
+.lavabp--hero .lavabp-empty { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .lavabp--hero .lavabp-badge--live { animation: none; } }

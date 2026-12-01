@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lavacards-break-pages/shows",
+	"title": "Break Shows List",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "A grid of your upcoming or past shows.",
+	"keywords": [ "break", "whatnot", "shows", "schedule" ],
+	"textdomain": "lavacards-break-pages",
+	"attributes": {
+		"when": { "type": "string", "default": "upcoming", "enum": [ "upcoming", "past", "all" ] },
+		"limit": { "type": "integer", "default": 12 },
+		"columns": { "type": "integer", "default": 3 }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "lavabp-blocks"
+}

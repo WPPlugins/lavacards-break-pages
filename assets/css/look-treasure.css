@@ -1,0 +1,82 @@
+/* lava.cards Break Pages — Treasure: the lava.cards Treasure board (parchment, gold coins and red X marks, for One Piece and pirate nights). */
+@font-face { font-family: "LBP Cinzel"; src: url("../fonts/cinzel-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "LBP Pirate"; src: url("../fonts/pirata-one.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+.lavabp--treasure {
+	--tr-ink: #3a2008; --tr-brown: #6b4318; --tr-gold: #c99a2e; --tr-red: #a3201c; --tr-parch: linear-gradient(180deg, #f3e2b8, #e2c58a);
+	color: #f3e2b8;
+	background:
+		repeating-linear-gradient(90deg, rgba(0, 0, 0, .12) 0 2px, transparent 2px 46px),
+		repeating-linear-gradient(0deg, rgba(255, 220, 160, .04) 0 1px, transparent 1px 7px),
+		linear-gradient(180deg, #5c3418, #341c0c);
+	border: 3px solid rgba(201, 154, 46, .85);
+	box-shadow: inset 0 0 0 2px rgba(40, 20, 6, .8), inset 0 0 40px rgba(0, 0, 0, .55);
+	border-radius: 10px;
+	padding: clamp(16px, 3vw, 26px);
+	font-family: "LBP Cinzel", Cinzel, Georgia, serif;
+	font-weight: 700;
+	line-height: 1.45;
+}
+.lavabp--treasure.lavabp--wide { border-left: 0; border-right: 0; }
+.lavabp--treasure a { color: inherit; }
+
+.lavabp--treasure .lavabp-media { border: 3px solid var(--tr-gold); box-shadow: 0 0 0 2px #3a2008, 0 6px 14px rgba(0, 0, 0, .5); border-radius: 4px; overflow: hidden; }
+.lavabp--treasure .lavabp-info {
+	background: radial-gradient(ellipse at 20% 15%, rgba(255, 255, 255, .35), transparent 50%), var(--tr-parch); color: var(--tr-ink);
+	border: 2px solid var(--tr-brown); border-radius: 4px; padding: 16px 22px; margin: 5px;
+	box-shadow: 0 0 0 3px var(--tr-gold), 0 0 0 5px #3a2008, 0 6px 14px rgba(0, 0, 0, .5);
+}
+.lavabp--treasure .lavabp-title { font-family: "LBP Pirate", "Pirata One", serif; font-weight: 400; letter-spacing: .02em; line-height: 1.05; color: var(--tr-ink); margin: .15em 0 .3em; }
+.lavabp--treasure .lavabp-title a { text-decoration: none; }
+.lavabp--treasure .lavabp-badge { font-size: .72rem; letter-spacing: .16em; color: var(--tr-brown); }
+.lavabp--treasure .lavabp-badge--live { color: #f3e2b8; background: var(--tr-red); padding: .2em .7em; border-radius: 3px; box-shadow: 0 2px 0 #5e100d; }
+.lavabp--treasure .lavabp-badge--ended, .lavabp--treasure .lavabp-badge--unscheduled { color: #8a6a44; }
+.lavabp--treasure .lavabp-cd-label { color: var(--tr-brown); font-size: .8rem; }
+.lavabp--treasure .lavabp-cd-time { font-family: "LBP Pirate", serif; font-weight: 400; font-size: 1.7rem; color: var(--tr-red); text-shadow: 0 1px 0 rgba(255, 255, 255, .4); font-variant-numeric: tabular-nums; }
+.lavabp--treasure .lavabp-time { color: var(--tr-brown); }
+.lavabp--treasure .lavabp-stats strong { color: var(--tr-red); }
+.lavabp--treasure .lavabp-btn {
+	background: linear-gradient(180deg, #e0b548, #b8862a); color: var(--tr-ink); text-decoration: none;
+	font-family: "LBP Pirate", serif; font-weight: 400; font-size: 1.35rem; letter-spacing: .04em; line-height: 1;
+	padding: .5em 1.2em .45em; border: 2px solid var(--tr-ink); border-radius: 4px; margin-top: .35em; box-shadow: 0 3px 0 var(--tr-ink);
+}
+.lavabp--treasure .lavabp-btn:hover { filter: brightness(1.08); color: var(--tr-ink); }
+.lavabp--treasure a:focus-visible { outline: 3px solid var(--tr-red); outline-offset: 3px; }
+.lavabp--treasure .lavabp-info .lavabp-actions { color: var(--tr-ink); }
+
+.lavabp--treasure .lavabp-h { font-family: "LBP Pirate", serif; font-weight: 400; font-size: 1.8rem; color: #f3e2b8; text-shadow: 0 2px 0 rgba(0, 0, 0, .5); margin: 0 0 .5em; }
+.lavabp--treasure .lavabp-grid { gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.lavabp--treasure .lavabp-spot {
+	--rot: -.8deg;
+	position: relative; min-height: 92px; rotate: var(--rot);
+	flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center;
+	padding: 14px 10px; color: var(--tr-ink);
+	border-radius: 3px; border: 1px solid #8a5a22;
+	background: radial-gradient(ellipse at 20% 15%, rgba(255, 255, 255, .35), transparent 50%), radial-gradient(ellipse at 85% 90%, rgba(120, 70, 20, .28), transparent 55%), linear-gradient(170deg, #f4e4bd, #e3c68b);
+	box-shadow: 0 3px 0 var(--tr-brown), 0 6px 10px rgba(0, 0, 0, .45), inset 0 0 14px rgba(120, 70, 20, .35);
+}
+.lavabp--treasure .lavabp-spot:nth-child(2n) { --rot: .7deg; }
+.lavabp--treasure .lavabp-spot:nth-child(3n) { --rot: -.3deg; }
+.lavabp--treasure .lavabp-spot::before { content: "⚔"; position: absolute; top: 3px; left: 7px; font-size: 11px; color: rgba(107, 67, 24, .7); }
+.lavabp--treasure .lavabp-spot::after { content: "✦"; position: absolute; bottom: 3px; right: 8px; font-size: 9px; color: rgba(163, 32, 28, .6); }
+.lavabp--treasure .lavabp-spot__label { position: relative; z-index: 2; }
+.lavabp--treasure .lavabp-spot__name { font-family: "LBP Pirate", serif; font-weight: 400; font-size: 1.25rem; line-height: 1.05; color: var(--tr-ink); text-shadow: 0 1px 0 rgba(255, 255, 255, .5); }
+.lavabp--treasure .lavabp-spot__more { color: var(--tr-brown); opacity: 1; font-size: .68rem; }
+.lavabp--treasure .lavabp-spot__price { color: var(--tr-red); font-size: .85rem; }
+.lavabp--treasure .lavabp-spot__state { color: var(--tr-brown); font-size: .7rem; letter-spacing: .1em; }
+.lavabp--treasure .lavabp-spot.is-sold:not(.is-tally) {
+	opacity: 1;
+	background: radial-gradient(ellipse at 50% 50%, rgba(60, 30, 8, .2), transparent 70%), linear-gradient(170deg, #b99a64, #9c7d4a);
+	border-color: #5a3812; box-shadow: 0 3px 0 #4a2c0c, inset 0 0 18px rgba(60, 30, 8, .55);
+}
+.lavabp--treasure .lavabp-spot.is-sold:not(.is-tally)::after { content: "✖"; bottom: auto; right: auto; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 54px; line-height: 1; color: rgba(163, 32, 28, .55); z-index: 1; }
+.lavabp--treasure .lavabp-spot.is-sold:not(.is-tally) .lavabp-spot__name { color: #5e4422; text-shadow: none; text-decoration-color: var(--tr-red); text-decoration-thickness: 3px; }
+.lavabp--treasure .lavabp-spot.is-sold:not(.is-tally) .lavabp-spot__state { color: var(--tr-red); position: relative; z-index: 2; }
+.lavabp--treasure .lavabp-note { color: #e9d4a6; }
+
+.lavabp--treasure .lavabp-card { background: var(--tr-parch); color: var(--tr-ink); border: 2px solid var(--tr-brown); border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 3px var(--tr-gold), 0 6px 14px rgba(0, 0, 0, .5); margin: 3px; }
+.lavabp--treasure .lavabp-card__body { padding: 12px 14px 16px; }
+.lavabp--treasure .lavabp-card .lavabp-title { font-size: 1.6rem; }
+.lavabp--treasure .lavabp-card .lavabp-btn { font-size: 1.1rem; }
+.lavabp--treasure .lavabp-link { color: var(--tr-red); }
+.lavabp--treasure .lavabp-empty { color: #f3e2b8; }

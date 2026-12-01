@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lavacards-break-pages/show",
+	"title": "Break Show",
+	"category": "widgets",
+	"icon": "tickets-alt",
+	"description": "One show with its countdown, join button and spots. Leave it on \"Next show\" to always show the next one.",
+	"keywords": [ "break", "whatnot", "spots", "show" ],
+	"textdomain": "lavacards-break-pages",
+	"attributes": {
+		"showId": { "type": "integer", "default": 0 },
+		"spots": { "type": "boolean", "default": true }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "lavabp-blocks"
+}

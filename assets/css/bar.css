@@ -1,0 +1,122 @@
+/* lava.cards Break Pages — next show bar. Colours follow the default look. */
+.lavabp-bar {
+	--bar-bg: #16161a; --bar-fg: #fff; --bar-muted: rgba(255, 255, 255, .7);
+	--bar-btn-bg: #fff; --bar-btn-fg: #16161a; --bar-tag: #ff5a5f;
+	position: relative; z-index: 999;
+	background: var(--bar-bg); color: var(--bar-fg);
+	font-size: 14px; line-height: 1.3;
+}
+.lavabp-bar[hidden] { display: none; }
+.lavabp-bar__in {
+	max-width: 1200px; margin: 0 auto; padding: 8px 44px 8px 16px;
+	display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px;
+}
+.lavabp-bar__tag { font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 12px; color: var(--bar-tag); display: inline-flex; align-items: center; gap: 6px; }
+.lavabp-bar.is-live .lavabp-bar__tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: lavabp-bar-pulse 1.4s ease-in-out infinite; }
+@keyframes lavabp-bar-pulse { 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .lavabp-bar.is-live .lavabp-bar__tag::before { animation: none; } }
+.lavabp-bar a.lavabp-bar__title { color: inherit; font-weight: 700; text-decoration: none; max-width: 46ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lavabp-bar a.lavabp-bar__title:hover { text-decoration: underline; }
+.lavabp-bar__count { color: var(--bar-muted); font-variant-numeric: tabular-nums; }
+.lavabp-bar__count b { font-weight: inherit; }
+.lavabp-bar a.lavabp-bar__btn {
+	background: var(--bar-btn-bg); color: var(--bar-btn-fg); text-decoration: none; font-weight: 700;
+	padding: 5px 12px; border-radius: 6px; white-space: nowrap;
+}
+.lavabp-bar a.lavabp-bar__btn:hover { filter: brightness(1.08); }
+.lavabp-bar__close {
+	position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+	background: none; border: 0; color: var(--bar-muted); font-size: 22px; line-height: 1; cursor: pointer; padding: 4px 8px;
+}
+.lavabp-bar__close:hover { color: var(--bar-fg); }
+.lavabp-bar a:focus-visible, .lavabp-bar button:focus-visible { outline: 2px solid var(--bar-fg); outline-offset: 2px; }
+@media (max-width: 600px) {
+	.lavabp-bar a.lavabp-bar__title { max-width: 100%; flex-basis: 100%; text-align: center; order: -1; }
+	.lavabp-bar__in { padding-top: 6px; padding-bottom: 6px; gap: 4px 10px; }
+}
+
+/* Lava Neon */
+.lavabp-bar--lava {
+	--bar-bg: #0D0C0B; --bar-fg: #F4EDE2; --bar-muted: #8fa9b6; --bar-tag: #ff2ed6; --bar-btn-fg: #160805;
+	border-bottom: 1px solid rgba(255, 46, 214, .35);
+	font-family: "LBP Space Grotesk", "Space Grotesk", system-ui, sans-serif;
+}
+.lavabp-bar--lava .lavabp-bar__tag { text-shadow: 0 0 8px rgba(255, 46, 214, .6); }
+.lavabp-bar--lava a.lavabp-bar__title { font-family: "LBP Bricolage", sans-serif; font-weight: 800; }
+.lavabp-bar--lava a.lavabp-bar__btn { background: linear-gradient(90deg, #FFD166, #FF5A1F 55%, #C81E3A); font-family: "LBP Bricolage", sans-serif; font-weight: 800; }
+.lavabp-bar--lava .lavabp-bar__count { color: #ff2ed6; }
+
+/* Stadium */
+.lavabp-bar--stadium {
+	--bar-bg: #0b0d0e; --bar-fg: #fff; --bar-muted: #c6ccc8; --bar-tag: #ffb81c; --bar-btn-bg: #ffb81c; --bar-btn-fg: #111;
+	border-bottom: 3px solid #22683a;
+	font-family: "LBP Oswald", Oswald, "Arial Narrow", sans-serif;
+}
+.lavabp-bar--stadium.is-live .lavabp-bar__tag { color: #fff; background: #e63946; padding: 1px 8px; border-radius: 4px; }
+.lavabp-bar--stadium a.lavabp-bar__title { font-family: "LBP Bebas", sans-serif; font-weight: 400; font-size: 19px; letter-spacing: .04em; }
+.lavabp-bar--stadium .lavabp-bar__count { color: #ffb81c; font-family: "LBP Bebas", sans-serif; font-size: 18px; letter-spacing: .04em; }
+.lavabp-bar--stadium a.lavabp-bar__btn { font-family: "LBP Bebas", sans-serif; font-weight: 400; font-size: 17px; letter-spacing: .06em; border-radius: 4px; }
+
+/* Electric */
+.lavabp-bar--electric {
+	--bar-bg: #0b1a3a; --bar-fg: #fff; --bar-muted: #8fa3ff; --bar-tag: #3de0ff; --bar-btn-bg: #ffe14d; --bar-btn-fg: #0b1a3a;
+	border-bottom: 2px solid #ffe14d;
+	font-family: "LBP Chakra", "Chakra Petch", system-ui, sans-serif;
+}
+.lavabp-bar--electric .lavabp-bar__count { color: #ffe14d; }
+.lavabp-bar--electric a.lavabp-bar__btn { border-radius: 0; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); padding: 5px 16px; }
+
+/* Storybook */
+.lavabp-bar--storybook {
+	--bar-bg: linear-gradient(90deg, #2b1b5e, #4e2d8a); --bar-fg: #fff7fb; --bar-muted: #d9c9ff; --bar-tag: #ffd98a; --bar-btn-fg: #2b1b5e;
+	background: linear-gradient(90deg, #2b1b5e, #4e2d8a); border-bottom: 2px solid #ffd98a;
+	font-family: "LBP Fredoka", Fredoka, system-ui, sans-serif; font-weight: 500;
+}
+.lavabp-bar--storybook .lavabp-bar__count { color: #ff9fd6; }
+.lavabp-bar--storybook a.lavabp-bar__btn { background: linear-gradient(90deg, #ffd98a, #ff9fd6, #c9b6ff); border-radius: 999px; }
+
+/* Hero */
+.lavabp-bar--hero {
+	--bar-bg: #1638b8; --bar-fg: #fff; --bar-muted: #dfe6ff; --bar-tag: #ffd400; --bar-btn-bg: #ffd400; --bar-btn-fg: #111;
+	border-bottom: 4px solid #111; font-family: "LBP Space Grotesk", system-ui, sans-serif;
+}
+.lavabp-bar--hero .lavabp-bar__tag, .lavabp-bar--hero a.lavabp-bar__title, .lavabp-bar--hero .lavabp-bar__count, .lavabp-bar--hero a.lavabp-bar__btn { font-family: "LBP Bangers", sans-serif; font-weight: 400; letter-spacing: .05em; font-size: 17px; }
+.lavabp-bar--hero.is-live .lavabp-bar__tag { color: #fff; background: #e4202f; border: 2px solid #111; padding: 0 6px; }
+.lavabp-bar--hero a.lavabp-bar__btn { border: 2px solid #111; border-radius: 0; box-shadow: 3px 3px 0 #111; }
+
+/* Arcade */
+.lavabp-bar--arcade {
+	--bar-bg: #07030f; --bar-fg: #fff; --bar-muted: #a99bd8; --bar-tag: #00e5ff; --bar-btn-bg: #b6ff3b; --bar-btn-fg: #07030f;
+	border-bottom: 3px solid #ff2ed6; font-family: "LBP Space Grotesk", system-ui, sans-serif;
+}
+.lavabp-bar--arcade .lavabp-bar__tag, .lavabp-bar--arcade .lavabp-bar__count, .lavabp-bar--arcade a.lavabp-bar__btn { font-family: "LBP Pixel", monospace; font-size: 10px; letter-spacing: 0; }
+.lavabp-bar--arcade .lavabp-bar__count { color: #b6ff3b; }
+.lavabp-bar--arcade a.lavabp-bar__btn { border-radius: 0; box-shadow: 2px 2px 0 #ff2ed6; padding: 7px 10px; }
+
+/* Refractor */
+.lavabp-bar--refractor {
+	--bar-bg: #16191e; --bar-fg: #f4f6f9; --bar-muted: #9aa2ad; --bar-tag: #ffb800; --bar-btn-bg: #f4f6f9; --bar-btn-fg: #20242b;
+	border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, #ff3d7f, #ffb800, #1ed98a, #2f8cff, #a35bff) 1;
+	font-family: "LBP Rajdhani", Rajdhani, system-ui, sans-serif; font-weight: 600; font-size: 15px;
+}
+.lavabp-bar--refractor a.lavabp-bar__title, .lavabp-bar--refractor a.lavabp-bar__btn { text-transform: uppercase; letter-spacing: .06em; }
+.lavabp-bar--refractor a.lavabp-bar__btn { background: linear-gradient(180deg, #f4f6f9, #b9c0ca 45%, #8a929d 52%, #dfe3e9); }
+
+/* Cosmic */
+.lavabp-bar--cosmic {
+	--bar-bg: #0a0622; --bar-fg: #e9e6ff; --bar-muted: #a99bd8; --bar-tag: #7fe8ff; --bar-btn-fg: #0a0622;
+	background: linear-gradient(90deg, #0a0622, #1a0e44, #0a0622); border-bottom: 1px solid rgba(127, 232, 255, .55);
+	font-family: "LBP Space Grotesk", system-ui, sans-serif;
+}
+.lavabp-bar--cosmic a.lavabp-bar__title, .lavabp-bar--cosmic .lavabp-bar__tag { font-family: "LBP Orbit", sans-serif; letter-spacing: .06em; }
+.lavabp-bar--cosmic .lavabp-bar__count { color: #c48bff; }
+.lavabp-bar--cosmic a.lavabp-bar__btn { background: linear-gradient(90deg, #7fe8ff, #c48bff, #ff7ac8); border-radius: 999px; }
+
+/* Treasure */
+.lavabp-bar--treasure {
+	--bar-bg: #3a2008; --bar-fg: #f3e2b8; --bar-muted: #e2c58a; --bar-tag: #e0b548; --bar-btn-bg: #e0b548; --bar-btn-fg: #3a2008;
+	border-bottom: 3px solid #c99a2e; font-family: "LBP Cinzel", Cinzel, Georgia, serif; font-weight: 700;
+}
+.lavabp-bar--treasure a.lavabp-bar__title, .lavabp-bar--treasure a.lavabp-bar__btn { font-family: "LBP Pirate", serif; font-weight: 400; font-size: 18px; }
+.lavabp-bar--treasure a.lavabp-bar__btn { border: 2px solid #3a2008; border-radius: 4px; }
+.lavabp-bar.has-cx-btn a.lavabp-bar__btn { background: var(--lavabp-btn-bg) !important; color: var(--lavabp-btn-fg) !important; }

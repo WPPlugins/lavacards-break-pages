@@ -1,0 +1,84 @@
+/* lava.cards Break Pages — admin */
+.lavabp-details th { width: 140px; }
+.lavabp-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 10px; }
+.lavabp-price-all { display: inline-flex; gap: 6px; align-items: center; margin-left: auto; }
+.lavabp-paste { background: #f6f7f7; border: 1px solid #dcdcde; padding: 10px 12px; margin-bottom: 10px; }
+.lavabp-paste label { display: block; margin-bottom: 6px; }
+.lavabp-paste .button-link { margin-left: 10px; }
+.lavabp-summary { font-weight: 600; margin: 6px 0; }
+.lavabp-summary:empty { display: none; }
+.lavabp-table td { vertical-align: middle; }
+.lavabp-col-move { width: 44px; white-space: nowrap; }
+.lavabp-col-move .button-link { text-decoration: none; color: #8c8f94; padding: 0 2px; }
+.lavabp-col-move .button-link:hover { color: #2271b1; }
+.lavabp-col-price { width: 110px; }
+.lavabp-col-price input { width: 90px; }
+.lavabp-col-sold { width: 48px; text-align: center; }
+.lavabp-col-remove { width: 36px; text-align: center; }
+.lavabp-row.is-sold .lavabp-name { text-decoration: line-through; color: #8c8f94; }
+.lavabp-empty { color: #646970; font-style: italic; }
+
+.lavabp-pill { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 10px; background: #f0f0f1; color: #50575e; margin-top: 3px; }
+.lavabp-pill--live { background: #d63638; color: #fff; }
+.lavabp-pill--upcoming { background: #e7f0fa; color: #135e96; }
+
+.lavabp-settings__cols { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.lavabp-settings__main { flex: 1 1 520px; }
+.lavabp-settings__side { flex: 0 1 320px; background: #fff; border: 1px solid #dcdcde; padding: 4px 18px 14px; margin-top: 20px; }
+.lavabp-settings__side code { display: inline-block; margin: 3px 0; }
+.lavabp-pro-box { border-top: 1px solid #dcdcde; margin-top: 12px; }
+.lavabp-connect { background: #fff; border: 1px solid #dcdcde; border-left: 4px solid #ff5a1f; padding: 4px 18px 16px; margin: 20px 0 10px; max-width: 760px; }
+.lavabp-connect__ok { font-weight: 600; color: #00a32a; }
+.lavabp-connect__ok .dashicons { vertical-align: text-bottom; }
+.lavabp-connect__err { color: #d63638; font-weight: 600; }
+.lavabp-inline { display: inline-block; margin-right: 12px; }
+.lavabp-wn-box p { margin: 6px 0; }
+.lavabp-spots-editor.is-list .lavabp-col-sold { display: none; }
+.lavabp-list-pick { margin: 6px 0 14px; padding-bottom: 12px; border-bottom: 1px solid #f0f0f1; }
+.lavabp-list-pick select { margin: 0 8px; max-width: 360px; }
+.lavabp-list-preview, .lavabp-sheet-preview { color: #50575e; }
+
+/* Get started */
+.lavabp-setup { max-width: 980px; }
+.lavabp-setup__lead { font-size: 15px; }
+.lavabp-step { background: #fff; border: 1px solid #dcdcde; border-radius: 8px; padding: 6px 22px 18px; margin: 16px 0; }
+.lavabp-step h2 { display: flex; align-items: center; gap: 10px; }
+.lavabp-step__n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #1d2327; color: #fff; font-size: 14px; }
+.lavabp-step.is-done .lavabp-step__n { background: #00a32a; font-size: 0; }
+.lavabp-step.is-done .lavabp-step__n::before { content: "✓"; font-size: 15px; }
+.lavabp-step .lavabp-connect { border: 0; padding: 0; margin: 0; background: none; box-shadow: none; }
+.lavabp-step .lavabp-connect > h2 { display: none; }
+.lavabp-looks { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin: 12px 0 16px; }
+.lavabp-look { position: relative; display: flex; flex-direction: column; gap: 3px; border: 2px solid #dcdcde; border-radius: 8px; padding: 10px; cursor: pointer; font-size: 12px; line-height: 1.35; color: #50575e; }
+.lavabp-look strong { font-size: 14px; color: #1d2327; }
+.lavabp-look input { position: absolute; top: 10px; right: 10px; margin: 0; }
+.lavabp-look:has(input:checked) { border-color: #2271b1; box-shadow: 0 0 0 1px #2271b1; }
+.lavabp-look:focus-within { outline: 2px solid #2271b1; outline-offset: 2px; }
+.lavabp-look__swatch { height: 46px; border-radius: 5px; margin-bottom: 6px; background: repeating-linear-gradient(135deg, #f0f0f1 0 8px, #e2e4e7 8px 16px); }
+.lavabp-look--lava .lavabp-look__swatch { background: radial-gradient(ellipse at 50% 0, rgba(255,90,31,.45), transparent 70%), #0d0c0b; box-shadow: inset 0 -6px 0 #ff2ed6; }
+.lavabp-look--stadium .lavabp-look__swatch { background: repeating-linear-gradient(90deg, #22683a 0 14px, #1d5a32 14px 28px); box-shadow: inset 0 -6px 0 #ffb81c; }
+.lavabp-look--electric .lavabp-look__swatch { background: linear-gradient(135deg, #0b1a3a, #13235a); box-shadow: inset 0 -6px 0 #ffe14d, inset 0 6px 0 #3de0ff; }
+.lavabp-look--storybook .lavabp-look__swatch { background: linear-gradient(135deg, #2b1b5e, #4e2d8a); box-shadow: inset 0 -6px 0 #ff9fd6, inset 0 6px 0 #ffd98a; }
+.lavabp-look--hero .lavabp-look__swatch { background: radial-gradient(rgba(255,255,255,.2) 1.2px, transparent 1.6px) 0 0 / 7px 7px, #2a5cff; box-shadow: inset 0 -6px 0 #ffd400, inset 0 0 0 2px #111; }
+.lavabp-look--arcade .lavabp-look__swatch { background: repeating-linear-gradient(0deg, rgba(0,0,0,.35) 0 1px, transparent 1px 3px), #1c0630; box-shadow: inset 0 0 0 3px #00e5ff, inset 0 0 0 6px #1c0630, inset 0 0 0 9px #ff2ed6; }
+.lavabp-look--refractor .lavabp-look__swatch { background: linear-gradient(135deg, #ff3d7f, #ffb800, #1ed98a, #2f8cff, #a35bff); box-shadow: inset 0 0 0 5px #20242b; }
+.lavabp-look--cosmic .lavabp-look__swatch { background: radial-gradient(ellipse at 20% 30%, rgba(160,60,255,.6), transparent 60%), radial-gradient(ellipse at 85% 75%, rgba(0,190,255,.5), transparent 60%), #0a0622; }
+.lavabp-look--treasure .lavabp-look__swatch { background: linear-gradient(180deg, #f3e2b8, #e2c58a); box-shadow: inset 0 0 0 3px #c99a2e, inset 0 0 0 5px #3a2008; }
+.lavabp-step--next ul { list-style: disc; padding-left: 20px; }
+.lavabp-feedback { margin-top: 14px; padding-top: 12px; border-top: 1px solid #f0f0f1; }
+.lavabp-tools { list-style: disc; padding-left: 18px; margin: 6px 0 10px; }
+.lavabp-layout-pick { display: inline-flex; flex-direction: column; gap: 6px; width: 150px; margin: 0 12px 12px 0; vertical-align: top; font-size: 12px; }
+.lavabp-layout-pick input { margin: 0; }
+.lavabp-layout-pick__img { position: relative; display: block; height: 70px; border: 1px solid #c3c4c7; border-radius: 4px; background: #f6f7f7; }
+.lavabp-layout-pick__img i, .lavabp-layout-pick__img b { position: absolute; display: block; border-radius: 2px; }
+.lavabp-layout-pick__img i { background: #8c8f94; }
+.lavabp-layout-pick__img b { background: #2271b1; height: 8px; }
+.lavabp-layout-pick__img--side i { left: 8px; top: 8px; bottom: 8px; width: 40%; }
+.lavabp-layout-pick__img--side b { right: 8px; top: 30px; width: 42%; }
+.lavabp-layout-pick__img--side-rev i { right: 8px; top: 8px; bottom: 8px; width: 40%; }
+.lavabp-layout-pick__img--side-rev b { left: 8px; top: 30px; width: 42%; }
+.lavabp-layout-pick__img--stack i { left: 8px; right: 8px; top: 8px; height: 34px; }
+.lavabp-layout-pick__img--stack b { left: 8px; bottom: 10px; width: 60%; }
+.lavabp-layout-pick__img--overlay i { inset: 6px; }
+.lavabp-layout-pick__img--overlay b { left: 14px; bottom: 14px; width: 50%; background: #fff; }
+.lavabp-layout-pick:has(input:checked) .lavabp-layout-pick__img { border-color: #2271b1; box-shadow: 0 0 0 1px #2271b1; }

@@ -1,0 +1,72 @@
+/* lava.cards Break Pages — Arcade: the lava.cards Arcade board (8-bit pixels and CRT scanlines, for Pokémon and gaming TCGs). */
+@font-face { font-family: "LBP Pixel"; src: url("../fonts/press-start-2p.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "LBP Space Grotesk"; src: url("../fonts/space-grotesk.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+.lavabp--arcade {
+	--ar-cyan: #00e5ff; --ar-pink: #ff2ed6; --ar-lime: #b6ff3b; --ar-ink: #07030f; --ar-muted: #a99bd8;
+	color: #fff;
+	background:
+		repeating-linear-gradient(0deg, rgba(0, 0, 0, .35) 0 1px, transparent 1px 3px),
+		linear-gradient(rgba(255, 46, 214, .08) 1px, transparent 1px) 0 0 / 24px 24px,
+		linear-gradient(90deg, rgba(0, 229, 255, .08) 1px, transparent 1px) 0 0 / 24px 24px,
+		radial-gradient(ellipse at 50% 50%, #1c0630, #05020e);
+	box-shadow: inset 0 0 60px rgba(0, 0, 0, .7);
+	border-radius: 6px;
+	padding: clamp(16px, 3vw, 26px);
+	font-family: "LBP Space Grotesk", "Space Grotesk", system-ui, sans-serif;
+	line-height: 1.5;
+}
+.lavabp--arcade a { color: inherit; }
+
+.lavabp--arcade .lavabp-media { box-shadow: 0 0 0 3px var(--ar-cyan), 0 0 0 6px var(--ar-ink), 0 0 0 9px var(--ar-pink); margin: 9px; }
+.lavabp--arcade .lavabp-info {
+	background: var(--ar-ink); padding: 16px 20px; margin: 9px;
+	box-shadow: 0 0 0 3px var(--ar-cyan), 0 0 0 6px var(--ar-ink), 0 0 0 9px var(--ar-pink), 0 0 18px 9px rgba(255, 46, 214, .35);
+}
+.lavabp--arcade .lavabp-title { font-family: "LBP Pixel", monospace; font-weight: 400; font-size: clamp(.95rem, 2.2vw, 1.3rem); line-height: 1.45; color: #fff; text-shadow: 2px 2px 0 var(--ar-pink); margin: .4em 0 .5em; }
+.lavabp--arcade .lavabp-title a { text-decoration: none; }
+.lavabp--arcade .lavabp-badge { font-family: "LBP Pixel", monospace; font-weight: 400; font-size: .62rem; letter-spacing: 0; color: var(--ar-cyan); text-shadow: 0 0 6px rgba(0, 229, 255, .8); }
+.lavabp--arcade .lavabp-badge--live { color: var(--ar-ink); background: #ffe14d; padding: .45em .55em .35em; text-shadow: none; box-shadow: 2px 2px 0 var(--ar-pink); animation: lavabp-arc-blink 1s steps(2) infinite; }
+@keyframes lavabp-arc-blink { 50% { opacity: .35; } }
+.lavabp--arcade .lavabp-badge--ended, .lavabp--arcade .lavabp-badge--unscheduled { color: #4d4069; text-shadow: none; }
+.lavabp--arcade .lavabp-cd-label { font-family: "LBP Pixel", monospace; font-size: .55rem; color: var(--ar-pink); }
+.lavabp--arcade .lavabp-cd-time { font-family: "LBP Pixel", monospace; font-size: 1rem; color: var(--ar-lime); text-shadow: 2px 2px 0 #1b5e00; }
+.lavabp--arcade .lavabp-time { color: var(--ar-muted); }
+.lavabp--arcade .lavabp-stats strong { color: var(--ar-lime); }
+.lavabp--arcade .lavabp-btn {
+	background: var(--ar-lime); color: var(--ar-ink); text-decoration: none;
+	font-family: "LBP Pixel", monospace; font-size: .72rem; line-height: 1.4; text-transform: uppercase;
+	padding: 1em 1.3em .9em; margin-top: .5em; border-radius: 0; box-shadow: 4px 4px 0 var(--ar-pink);
+}
+.lavabp--arcade .lavabp-btn:hover { background: #ccff70; color: var(--ar-ink); }
+.lavabp--arcade a:focus-visible { outline: 3px solid var(--ar-cyan); outline-offset: 3px; }
+
+.lavabp--arcade .lavabp-h { font-family: "LBP Pixel", monospace; font-weight: 400; font-size: .95rem; color: var(--ar-lime); text-shadow: 2px 2px 0 var(--ar-pink); margin: .3em 0 1em; }
+.lavabp--arcade .lavabp-grid { gap: 14px; padding: 4px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.lavabp--arcade .lavabp-spot {
+	--pc: var(--ar-cyan);
+	position: relative; min-height: 92px;
+	flex-direction: column; align-items: center; justify-content: center; gap: 5px; text-align: center;
+	padding: 14px 10px; background: #0b0518;
+	box-shadow: 0 -4px 0 0 var(--pc), 0 4px 0 0 var(--pc), -4px 0 0 0 var(--pc), 4px 0 0 0 var(--pc), inset 0 0 18px rgba(0, 229, 255, .15);
+}
+.lavabp--arcade .lavabp-spot:nth-child(3n+2) { --pc: var(--ar-pink); }
+.lavabp--arcade .lavabp-spot:nth-child(3n+3) { --pc: var(--ar-lime); }
+.lavabp--arcade .lavabp-spot::before, .lavabp--arcade .lavabp-spot::after { content: ""; position: absolute; width: 6px; height: 6px; background: var(--pc); }
+.lavabp--arcade .lavabp-spot::before { top: 4px; left: 4px; }
+.lavabp--arcade .lavabp-spot::after { bottom: 4px; right: 4px; }
+.lavabp--arcade .lavabp-spot__name { font-family: "LBP Pixel", monospace; font-weight: 400; font-size: .66rem; line-height: 1.55; text-transform: uppercase; color: #fff; text-shadow: 2px 2px 0 rgba(0, 0, 0, .9), 0 0 8px var(--pc); }
+.lavabp--arcade .lavabp-spot__price { font-family: "LBP Pixel", monospace; font-size: .6rem; color: var(--ar-lime); }
+.lavabp--arcade .lavabp-spot__state { font-family: "LBP Pixel", monospace; font-size: .5rem; color: var(--ar-muted); text-transform: uppercase; }
+.lavabp--arcade .lavabp-spot.is-sold:not(.is-tally) { opacity: 1; --pc: #3a2a55; background: repeating-linear-gradient(0deg, #08040f 0 2px, #0e0820 2px 4px); }
+.lavabp--arcade .lavabp-spot.is-sold:not(.is-tally) .lavabp-spot__name { color: #4d4069; text-shadow: none; text-decoration-color: var(--ar-pink); text-decoration-thickness: 3px; }
+.lavabp--arcade .lavabp-spot.is-sold:not(.is-tally) .lavabp-spot__state { color: var(--ar-pink); }
+.lavabp--arcade .lavabp-note { color: var(--ar-muted); }
+
+.lavabp--arcade .lavabp-card { background: var(--ar-ink); box-shadow: 0 0 0 3px var(--ar-cyan), 0 0 0 6px var(--ar-ink), 0 0 0 9px var(--ar-pink); margin: 9px; }
+.lavabp--arcade .lavabp-card__body { padding: 12px 14px 16px; }
+.lavabp--arcade .lavabp-card .lavabp-title { font-size: .85rem; }
+.lavabp--arcade .lavabp-card .lavabp-btn { font-size: .6rem; }
+.lavabp--arcade .lavabp-link { color: var(--ar-cyan); }
+.lavabp--arcade .lavabp-empty { color: var(--ar-muted); }
+@media (prefers-reduced-motion: reduce) { .lavabp--arcade .lavabp-badge--live { animation: none; } }

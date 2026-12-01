@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lavacards-break-pages/find",
+	"title": "Find a Spot",
+	"category": "widgets",
+	"icon": "search",
+	"description": "A search box: buyers type a team, player or character and see every upcoming show where it's still open.",
+	"keywords": [ "break", "spot", "team", "search", "whatnot" ],
+	"textdomain": "lavacards-break-pages",
+	"attributes": {
+		"title": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "lavabp-blocks"
+}
